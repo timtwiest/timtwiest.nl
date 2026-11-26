@@ -24,7 +24,7 @@
             --color-background: 0 0% 100%;
             --color-foreground: 240 10% 3.9%;
             --color-border: 240 5.9% 90%;
-            --color-link: 240, 100%, 47%;
+            --color-link: 240 100% 47%;
             --font-size-base: 0.9rem;
             --font-size-title: 1.175rem;
             --spacing-base: 2rem;
@@ -209,6 +209,12 @@
             object-fit: cover;
         }
 
+        .profile-subtitle {
+            font-size: .875rem;
+            line-height: var(--line-height-small);
+            opacity: .7;
+        }
+
         .section-title {
             letter-spacing: 0;
             font-size: var(--font-size-title);
@@ -259,9 +265,11 @@
         }
     </style>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <title>tim twiest | senior tech consultant</title>
     <link rel="canonical" href="https://timtwiest.nl/">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
     <meta name="description"
           content="tim twiest is a senior tech consultant focused on software architecture, backends, frontends, cloud, and practical product development.">
     <meta property="og:type" content="website">
@@ -271,22 +279,25 @@
     <meta property="og:title" content="tim twiest | senior tech consultant">
     <meta property="og:description"
           content="software architecture, backends, frontends, cloud, and practical product development.">
-    <meta property="og:image" content="https://github.com/timtwiest.png?size=512">
-    <meta property="og:image:alt" content="tim twiest">
-    <meta property="og:image:width" content="512">
-    <meta property="og:image:height" content="512">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://timtwiest.nl/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="tim twiest, senior tech consultant">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="tim twiest | senior tech consultant">
     <meta name="twitter:description"
           content="software architecture, backends, frontends, cloud, and practical product development.">
-    <meta name="twitter:image" content="https://github.com/timtwiest.png?size=512">
-    <meta name="twitter:image:alt" content="tim twiest">
+    <meta name="twitter:image" content="https://timtwiest.nl/og.png">
+    <meta name="twitter:image:alt" content="tim twiest, senior tech consultant">
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
             "@type": "Person",
             "name": "Tim Twiest",
             "url": "https://timtwiest.nl/",
+            "image": "https://timtwiest.nl/avatar.webp",
+            "description": "Senior tech consultant working across software architecture, backends, frontends, and cloud.",
             "jobTitle": "Senior Tech Consultant",
             "sameAs": [
                 "https://github.com/timtwiest",
@@ -316,7 +327,7 @@
         <a class="nav-link" target="_blank" rel="me noopener noreferrer"
            href="https://www.linkedin.com/in/timtwiest/">linkedin</a>
         <span class="nav-separator" aria-hidden="true">&#47;</span>
-        <button class="theme-toggle" type="button" aria-label="switch to dark mode" aria-pressed="false">
+        <button class="theme-toggle" type="button" aria-label="dark mode" aria-pressed="false">
             <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>
             </svg>
@@ -332,11 +343,15 @@
         <section class="content-section" aria-labelledby="about-title">
             <div class="section-header profile-header">
                 <img class="profile-image"
-                     src="https://github.com/timtwiest.png?size=160"
+                     src="/avatar.webp"
                      alt="tim twiest"
                      width="64"
-                     height="64">
-                <h1 class="section-title" id="about-title">who am i</h1>
+                     height="64"
+                     fetchpriority="high">
+                <div>
+                    <h1 class="section-title" id="about-title">tim twiest</h1>
+                    <p class="profile-subtitle">senior tech consultant</p>
+                </div>
             </div>
             <p class="section-body">
                 i am a senior tech consultant working across software architecture, backends, frontends, and cloud. i
@@ -377,7 +392,7 @@
 <script>
     (() => {
         const themeToggle = document.querySelector('.theme-toggle');
-        const themeColor = document.querySelector('meta[name="theme-color"]');
+        const themeColors = document.querySelectorAll('meta[name="theme-color"]');
         const darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
         function getActiveTheme() {
@@ -392,9 +407,10 @@
 
             moonIcon.toggleAttribute('hidden', showSun);
             sunIcon.toggleAttribute('hidden', !showSun);
-            themeToggle.setAttribute('aria-label', showSun ? 'switch to light mode' : 'switch to dark mode');
-            themeToggle.setAttribute('aria-pressed', String(activeTheme === 'dark'));
-            themeColor.setAttribute('content', activeTheme === 'dark' ? '#111111' : '#ffffff');
+            themeToggle.setAttribute('aria-pressed', String(showSun));
+            themeColors.forEach((meta) => {
+                meta.setAttribute('content', showSun ? '#111111' : '#ffffff');
+            });
         }
 
         themeToggle.addEventListener('click', () => {
